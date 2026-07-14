@@ -1,0 +1,19 @@
+#!/bin/bash
+# Toggle the speak.sh Stop hook on/off via a flag file.
+# Usage: speak [on|off|toggle|status]   (no arg = toggle)
+
+flag="$HOME/claude/.speak-off"
+
+case "${1:-toggle}" in
+  on)     rm -f "$flag" ;;
+  off)    touch "$flag"; pkill -x say 2>/dev/null ;;
+  toggle) if [ -f "$flag" ]; then rm -f "$flag"; else touch "$flag"; pkill -x say 2>/dev/null; fi ;;
+  status) ;;
+  *)      echo "usage: speak [on|off|toggle|status]" >&2; exit 1 ;;
+esac
+
+if [ -f "$flag" ]; then
+  echo "speak: off"
+else
+  echo "speak: on"
+fi
